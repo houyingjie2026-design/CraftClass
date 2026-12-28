@@ -1,0 +1,66 @@
+
+<section id="p1" data-name="它认得猫，还是沙发？">
+<div class="hero">
+<h1>它认得猫，<br>还是沙发<span class="mark">？</span></h1>
+<p id="story" aria-live="polite">相册把这张照片分到了「猫」那一栏。<br>如果把沙发换成草地呢？</p>
+<button class="solid" id="change"><svg viewBox="0 0 24 24"><path d="M2 8H21L16 3M22 16H3L8 21" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></svg><span>换成草地</span></button>
+</div>
+<figure class="picture"><svg class="cover" viewBox="0 0 760 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="一只黑猫趴在橘红色沙发上"><use id="backdrop" href="#sofa"/><ellipse cx="373" cy="533" rx="285" ry="40" fill="#260f14" opacity=".25"/><use href="#cat"/></svg>
+<figcaption><svg viewBox="0 0 24 24"><use href="#paw"/></svg><span>识别结果<b id="guess">猫</b></span></figcaption></figure>
+</section>
+<section id="p2" data-name="只看背景，能猜对几张？" hidden>
+<div class="sheet">
+<h2>只看背景，能猜对几张？</h2>
+<p>看见沙发就猜猫，看见草地就猜狗。试试这条偷懒的规则。</p>
+<div id="strip" class="hiddenPets"></div>
+<div class="result"><button class="solid" id="reveal">揭开照片</button><button class="plain" id="switchSet" hidden>换一批照片</button><p id="bias" aria-live="polite">先猜一猜，十张里能猜对几张？</p></div>
+</div></section>
+<section id="p3" data-name="分照片的讲究" hidden>
+<div class="sheet">
+<h2>分照片时，先认清是哪只猫。</h2>
+<p>要考它能不能认出别家的猫，就把同一只猫的连拍放进同一组。狗也一样。</p>
+<div class="files">
+<article><div class="folder" style="--face:#ec5731;--tab:#bd3920"><span>训练集</span><div class="prints"></div></div>
+<h3>练习时用</h3><p>模型猜完，拿预测和正确答案比一比，按误差调整内部参数。</p></article>
+<article><div class="folder" style="--face:#097765;--tab:#035447"><span>验证集</span><div class="prints"></div></div>
+<h3>选模型时用</h3><p>每轮训练后存一份模型。让它们做同一套新题，比较谁认得最准。</p></article>
+<article><div class="folder" style="--face:#475cb4;--tab:#293d86"><span>测试集</span><div class="prints"></div></div>
+<h3>选定后再用</h3><p>用最后这批照片估计模型的表现。要是提前用它挑模型，考试就变成了练习。</p></article>
+</div>
+<details><summary>为什么不能把连拍拆开分？</summary><p>前一秒的照片用来训练，后一秒的照片用来验证，两张几乎一样。即使验证分数很高，也很难说模型能认出别家的猫。</p></details>
+</div></section>
+<section id="p4" data-name="二十轮训练" hidden>
+<div class="sheet plot">
+<div class="plotText"><h2>训练到哪一轮<br>就够了？</h2>
+<p>学完一遍训练集算一轮。拖动圆点，看看同样的 100 张验证照片，每轮能认对几张。</p>
+<div class="stats"><div class="train">训练准确率<strong id="training"></strong></div><div class="valid">验证准确率<strong id="validation"></strong></div></div>
+<button class="solid" id="keep">留下第 5 轮</button>
+<p id="explain" aria-live="polite">按验证准确率选一个模型，再核对。</p></div>
+<div class="graph">
+<svg id="chart" viewBox="0 0 690 435" role="img" aria-label="20 轮模拟准确率折线图，实线是训练集，虚线是验证集"></svg>
+<div class="playback"><button id="run" title="从第一轮播放" aria-label="从第一轮播放">▶</button><input type="range" id="epoch" aria-label="训练轮数" min="1" max="20" value="20"><output id="round"></output></div>
+</div></div></section>
+<section id="p5" data-name="过拟合与早停" hidden>
+<div class="sheet split">
+<div class="notes"><h2>多练了 15 轮，<br>反而多错了 8 张。</h2>
+<p>从第 5 轮到第 20 轮，训练准确率从 92% 升到 99%，验证准确率却从 90% 降到 82%。</p>
+<p>模型越来越贴合练习题里的细节，在新题上却越来越差。这是<b>过拟合</b>的典型迹象。</p>
+<details><summary>能断定是沙发惹的祸吗？</summary><p>曲线告诉我们新题做得更差了。要查背景的影响，得给多只猫狗分别换背景，再看预测是否跟着变。还可以补拍草地上的猫和沙发上的狗，重新训练后比较。</p></details>
+</div>
+<div class="stopper"><h3>试一次「早停」</h3><p>记下验证准确率最高的那一轮。验证准确率连续 <b id="wait">3</b> 轮没有提高，就停下来。</p>
+<div class="waitrow"><span>愿意等几轮？</span><button data-n="1">1</button><button data-n="3" aria-pressed="true">3</button><button data-n="5">5</button></div>
+<svg id="early" viewBox="0 0 520 207" role="img" aria-label="验证准确率与早停轮数"></svg>
+<p id="stoptext" aria-live="polite"></p></div>
+</div></section>
+<section id="p6" data-name="换一批手写数字" hidden>
+<div class="sheet split">
+<div><h2>换成手写数字，<br>你会选谁？</h2>
+<p>两个模型都认了同样的 100 张验证图片。这回记的是<b>认错的张数</b>，越少越好。</p>
+<table><thead><tr><th>模型</th><th>训练错误率</th><th>验证集错了</th></tr></thead><tbody><tr><th>甲</th><td>14%</td><td>15 张</td></tr><tr><th>乙</th><td>2%</td><td>7 张</td></tr></tbody></table>
+<p>甲的训练和验证成绩更接近。光凭这一点，就该选甲吗？</p></div>
+<div class="quiz"><svg viewBox="0 0 450 113" aria-label="手写的数字 2、5、8、3、7" role="img">
+<path d="M16 33Q65 -13 59 26Q59 43 19 79L69 73M154 18L111 23L99 49Q166 20 135 72Q118 99 94 76M225 48C163 9 249 -6 237 26C233 43 177 60 191 79S259 75 225 48M291 31Q358 -8 301 47Q359 47 296 87M370 20L432 15L389 88M385 52L424 51" transform="translate(2 9)" fill="none" stroke-width="8" stroke="#272335" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div id="answers"><button data-answer="0">留甲，两个成绩差得小</button><button data-answer="1">留乙，认错的数字少</button><button data-answer="2">先看测试集的成绩再选</button></div>
+<p id="feedback" aria-live="polite">想好理由，再选一个答案。</p>
+<button id="again" class="plain" hidden>再答一次</button></div>
+</div></section>

@@ -1,0 +1,45 @@
+{
+  "schema": "cc-submission/2",
+  "version": "cc-cnn-01-m3sws2",
+  "lesson": "cc-cnn-01",
+  "student": "Test04",
+  "attempt": 1,
+  "uid": "test_partial",
+  "context": "",
+  "labs": [
+    {
+      "id": "E1",
+      "values": {
+        "q1": "−4"
+      },
+      "evidence": "",
+      "revision": ""
+    },
+    {
+      "id": "E2",
+      "values": {
+        "q1": "10/2"
+      },
+      "evidence": "",
+      "revision": ""
+    },
+    {
+      "id": "E3",
+      "values": {
+        "q1": "错误"
+      },
+      "evidence": "",
+      "revision": ""
+    },
+    {
+      "id": "E4",
+      "values": {
+        "q1": "6",
+        "q2": ""
+      },
+      "evidence": "",
+      "revision": ""
+    }
+  ],
+  "demo": true
+}

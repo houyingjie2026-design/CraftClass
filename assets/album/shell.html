@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}｜{{COURSE}}</title>
+<style>{{STYLE}}</style></head>
+<body>
+{{ART}}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="arrow" d="M3 12H21M13 4L21 12L13 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="paw" fill="currentColor"><path d="M4 19Q3 17 8 12Q12 8 16 12Q21 17 20 19C18 24 15 20 12 21S5 23 4 19"/><ellipse cx="3.2" cy="10" rx="2.3" ry="3.4" transform="rotate(-23 3.2 10)"/><ellipse cx="8.7" cy="5.5" rx="2.5" ry="3.7"/><ellipse cx="15.3" cy="5.5" rx="2.5" ry="3.7"/><ellipse cx="20.8" cy="10" rx="2.3" ry="3.4" transform="rotate(23 20.8 10)"/></g>
+</defs></svg>
+<header><button id="toc" title="目录" aria-label="打开目录"><svg viewBox="0 0 24 24"><path d="M1 6H23M1 12H23M1 18H17" stroke="currentColor" stroke-width="2.2"/></svg>{{COURSE}}</button><span id="topic">{{TOPIC}}</span><button id="fs" title="全屏 (F)" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M8 3H3V8M16 3H21V8M3 16V21H8M16 21H21V16" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></header>
+<main>{{PAGES}}</main>
+<footer><span id="count"></span><div id="dots"></div><small>{{BADGE}}</small><div class="turn"><button id="prev" aria-label="上一页" title="上一页（←）"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button><button id="next" aria-label="下一页" title="下一页（→）"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button></div></footer>
+<dialog id="menu"><form method="dialog"><button id="close" aria-label="关闭目录">×</button></form><h3>{{COURSE}} · {{TOPIC}}</h3><nav></nav>{{NOTES}}</dialog>
+<script>{{LOGIC}}</script></body></html>

@@ -1,0 +1,16 @@
+{
+  "simulation":true,
+  "lesson":"english-school-news-fact-opinion",
+  "students":[
+    {"answers":[["与记录矛盾","记录支持","记录支持"],["The school map shows two bike racks. Two bike racks are far too few for our school.","far too few 是远远不够，地图上画了两个停车架。"]],"scores":[null,5],"note":"你核对了两个停车架，但读者看不出谁觉得远远不够。请在第二句写出评价者。再想想，地图告诉你学生需要停多少辆车了吗？用同样的方法重新检查广播稿的 enough。"},
+    {"answers":[["与记录矛盾","个人观点","记录支持"],["The map shows two bike racks. In Kai’s opinion, our school has far too few bike racks.","far too few 是 Kai 对数量的评价。地图只画了两个架子，没写停车需求。"]],"scores":[null,7]},
+    {"answers":[["个人观点","记录支持","与记录矛盾"],["The school has two bike racks. Kai thinks we need more.","图上有两个架子。"]],"scores":[null,3.5],"note":"地图上的两个架子不一定是学校现有的全部。补上消息来源，引用能表现 Kai 语气的词，再说说还缺什么信息。"},
+    {"answers":[["与记录矛盾","","记录支持"],["The school map shows two bike racks. Kai thinks there are far too few.",""]],"pending":true}
+  ],
+  "revision":{
+    "answers":[["与记录矛盾","个人观点","记录支持"],["The school map shows two bike racks. Kai thinks two bike racks are far too few for our school.","far too few 表达远远不够。地图只画出两个架子，没有告诉我们需要停多少辆自行车。"]],
+    "scores":[null,7],
+    "revisions":["我把三首歌和够不够混在了一起。书单有五本，six books 与记录矛盾。too many 是个人观点，因为书单没规定几本才算多。","原稿漏了 Kai 的名字，也没指出要查停车需求。新题可写 The schedule lists a 20-minute break. Jo thinks the break is too short. 时间表能核实时长，未给出休息多久才合适的标准，不能单独证明 too short。"],
+    "note":"你把看法还给了 Kai 和 Jo，也分别说清了地图和时间表能证明什么。"
+  }
+}

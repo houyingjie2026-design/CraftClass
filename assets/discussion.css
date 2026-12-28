@@ -1,0 +1,95 @@
+/* Shared with the three existing projection palettes. */
+#classTalk{font-weight:650;color:var(--a);white-space:nowrap;border:1px solid var(--line);border-radius:2em;padding:.45em 1em;flex:none}
+.mast #classTalk{margin-left:auto}
+.mast #classTalk:not([hidden])+.projection{margin-left:0}
+body:has(.image.opening) #classTalk{background:var(--bg);color:var(--a)}
+body:has(#discussion[open]){overflow:hidden}
+body #discussion{
+ --surface:var(--paper,var(--bg));--track:color-mix(in srgb,var(--a) 10%,var(--surface));
+ --quiet:color-mix(in srgb,var(--ink) 76%,var(--surface));
+ --flag:var(--hot,#c2612a);--font:var(--sans,"Microsoft YaHei",sans-serif);
+ font:clamp(16px,1.35vw,30px)/1.65 var(--font);color:var(--ink);background:var(--surface);
+ width:min(94vw,65em);max-width:96vw;max-height:92svh;margin:auto;padding:0;
+ border-radius:.75em;box-shadow:0 14px 75px #030c1d3d;border:1px solid var(--line);
+ overflow:auto;line-break:strict;overscroll-behavior:contain;font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+}
+#discussion::backdrop{background:#0b152dcc;backdrop-filter:blur(5px)}
+#discussion .talkHead,#discussion .talkControls,.countFoot,.talkLegend{display:flex;align-items:center;gap:.75em;flex-wrap:wrap}
+#discussion .talkHead{padding:.72em 2.4em;border-bottom:1px solid var(--line);font-size:.92em;font-weight:650;position:sticky;top:0;background:var(--surface);z-index:3}
+.talkHead span,.countFoot span{flex:1;color:var(--a)}
+#discussion button{font:600 .95em/1.35 var(--font);color:var(--a);background:transparent;border:1px solid transparent;padding:.58em .82em;min-height:2.6em;border-radius:.42em}
+#discussion button:hover:not(:disabled),#discussion button[aria-pressed=true]{color:var(--ink);background:var(--track)}
+#discussion button.talkPrimary{color:var(--bg);background:var(--a);padding:.78em 1.25em}
+#discussion button.talkPrimary:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+#discussion button:disabled{opacity:.45}
+#discussion .noDemo{display:none}
+#discussion .talkBody{padding:2em 2.3em 1.2em}
+#discussion .talkGrid{display:grid;grid-template-columns:1fr 1fr;gap:3em;align-items:start}
+#discussion .talkGrid>*{min-width:0}
+#discussion h2{font:750 clamp(24px,2.25vw,54px)/1.42 var(--face,var(--font));letter-spacing:-.018em;color:var(--ink);margin:.2em 0 .65em;white-space:pre-line;text-wrap:pretty}
+.talkMaterial,#discussion p{white-space:pre-line;max-width:45em}
+.talkFacts{font-size:.94em;margin-top:1em;padding:.68em 1em;background:var(--track);border-left:.18em solid var(--a)}
+#discussion .talkHint,#discussion small{color:var(--quiet);font-size:.89em}
+#discussion .talkHint{margin-bottom:.6em}
+#discussion .talkControls{padding-top:1em;border-top:1px solid var(--line);margin-top:1.7em}
+#discussion .talkControls span{flex:1}
+#discussion details{margin-top:1.1em}
+#discussion summary{font-weight:600}
+.countList label{display:grid;grid-template-columns:1.15em 1fr 4.5em 1em;gap:.55em;align-items:center;padding:.76em 0;border-bottom:1px solid var(--line)}
+.countList input{width:100%;font:600 1.12em/1.4 var(--font);color:var(--ink);padding:.34em .2em;text-align:center;background:var(--surface);border:1px solid color-mix(in srgb,var(--ink) 38%,var(--surface))}
+.countList input:focus{outline:2px solid var(--a);outline-offset:2px}
+.countFoot{margin-top:.6em}
+#talkTotal{font-weight:650}
+#discussion #talkClock{border-color:var(--line);font-size:1.02em}
+#discussion .probeList button{width:100%;display:grid;gap:.6em;grid-template-columns:1fr auto;text-align:left;padding:.78em .9em;font-size:1em;color:var(--ink);font-weight:500;margin-bottom:.38em}
+#discussion .probeList button[aria-pressed=true]{border-color:var(--a)}
+#discussion .probeList i{grid-column:1/-1}
+#discussion i,.outcome{height:.46em;background:color-mix(in srgb,var(--ink) 12%,var(--surface));border-radius:4px;overflow:hidden;display:block}
+#discussion u,#discussion .outcome i{height:100%;background:var(--a);display:block}
+#discussion .talkLegend{gap:1.4em;font-size:.92em;color:var(--quiet);margin-bottom:.8em}
+.talkLegend span:before{content:'';display:inline-block;width:.9em;height:.6em;border-radius:2px;background:var(--flag);margin-right:.45em}
+.talkLegend span+span:before{background:var(--a)}
+.deltaLine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(9em,auto);gap:1.5em;align-items:center;padding:.55em 0;border-top:1px solid var(--line)}
+.deltaBars>div{display:grid;align-items:center;grid-template-columns:1fr 9em;gap:.9em;font-size:.89em;white-space:nowrap}
+#discussion .deltaBars>div:first-child u{background:var(--flag)}
+#discussion .change{font-weight:650;font-size:.94em;text-align:right}
+#discussion .outcome{height:1em;background:var(--flag);margin:1em 0 .6em}
+#discussion .outcome+.talkLegend span::before{background:var(--a)}
+#discussion .outcome+.talkLegend span+span::before{background:var(--flag)}
+#talkMessage:not(:empty){background:var(--track);padding:.7em 2.3em;font-size:.92em}
+@media(max-width:840px){
+ body #discussion{font-size:16px;width:min(96%,650px);max-height:94svh}
+ #discussion .talkGrid{grid-template-columns:minmax(0,1fr);gap:1.3em}
+ #discussion .talkHead{padding:.6em 1em;gap:.28em}
+ #discussion .talkHead button{padding:.44em}
+ #discussion .talkBody{padding:1.05em}
+ #discussion h2{font-size:1.35em}
+ #discussion .talkControls{gap:.4em;margin-top:1em}
+ #discussion button{padding:.55em}
+ #discussion .talkControls button.talkPrimary{padding:.62em .82em}
+ .deltaLine{grid-template-columns:1fr auto;gap:.4em}
+ .deltaBars{grid-row:2;grid-column:1/-1}
+ #discussion .change{font-size:.79em}
+ .talkFacts{margin-top:.55em}
+}
+@media(max-width:540px){
+ .mast .courseName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mast #classTalk{font-size:.95em;padding:.48em .72em}
+ .mast .projection{flex:none}
+ #discussion .talkControls span{display:none}
+ #discussion .talkControls{justify-content:space-between}
+ #discussion .talkControls button.talkPrimary:not(:nth-child(3)){width:100%}
+}
+#discussion h2:focus{outline:none}
+#discussion .deltaLine+p{margin-top:.85em;font-weight:620}
+#discussion .deltaLine+p+.talkHint{margin:.25em 0}
+#discussion .deltaLine~details{margin-top:.45em}
+#discussion .deltaLine~.talkControls{margin-top:1em}
+#classTalk:hover{background:var(--a);color:var(--bg)}
+@media(max-width:540px){#discussion .talkHead>span{font-size:.91em}#discussion .talkHead button{font-size:.91em}}
+
+#discussion .talkMaterial>details{margin:.27em 0;font-size:.92em}
+#discussion .talkMaterial>details+.talkFacts{margin-top:.7em}
+
+#discussion .talkHead .stepName{white-space:nowrap;display:inline-block;font-style:normal}
+@media(max-width:540px){#discussion .talkHead .stepName{display:block}#discussion .talkHead .stepDot{display:none}}

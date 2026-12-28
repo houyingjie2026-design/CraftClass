@@ -1,0 +1,57 @@
+{
+  "schema":"craftclass/2","id":"english-school-news-fact-opinion","course":"高中英语 · 阅读与写作","title":"校报审稿｜Fact or Opinion?",
+  "theme":"Literature","design":"Album","audience":"高一，能读懂时间记录和简单过去时的句子",
+  "goal":"对照记录核实英文陈述，指出夹在事实中的评价词，写出一句可核实的报道和一句明确归属的观点。",
+  "intro":"课后校报编辑任务。每题只依据给出的记录判断。英文句子可用自己的说法，理由可以用中文。",
+  "source":"英文稿件、时间记录和人物均为自编教学材料。",
+  "slides":[
+    {"type":"hook","knowledge_id":"Lead","title":"这句话能直接登上校报吗？","text":"校车日志显示，Mia 在 7:40 开始等车，7:48 上车。她写道，Eight minutes was too long to wait. （自编）",
+     "scene":{"kind":"pair","labels":["Started waiting","Got on the bus"],"values":["7:40","7:48"],"caption":"同一早晨的校车日志"},
+     "ask":{"prompt":"只靠日志，能核实这句话的哪一部分？","choices":[{"label":"整句都能核实","hint":"想象两个人都等了八分钟。他们一定会嫌久吗？"},{"label":"能核实等了多久","hint":"找到了起止时刻。再读一遍，哪个词还需要一个判断标准？"},{"label":"整句都无法核实","hint":"先把 too long 遮住。两个时刻能帮你算出什么？"}],"model":"7:48 减 7:40 是八分钟。日志支持 eight minutes。没有给出等多久算太久的标准，too long 表达了 Mia 的感受。"}},
+    {"type":"concept","knowledge_id":"Check","title":"给三份稿件做核对","text":"日志始终是 7:40 开始等车，7:48 上车。先看说法能否查证，再看记录是否支持它。","scene":{"kind":"explore","controls":[{"label":"切换稿件","type":"tabs","values":["A 稿","B 稿","C 稿"]}],"frames":[
+       {"text":"Mia waited eight minutes.","mark":"eight minutes","note":"日志能验证时长，差值恰好是八分钟。记录支持的事实是 fact。"},
+       {"text":"Mia waited five minutes.","mark":"five minutes","note":"这也是能查证的陈述，但五分钟与记录矛盾。把数字写错，也不会让它变成个人观点。"},
+       {"text":"Mia waited too long.","mark":"too long","note":"两人可以同意时长，却对久不久有不同看法。这里的评价是 opinion，即观点。"}
+     ],"caption":"自编校报稿。切到 B、C 两稿，再回看 A 稿。"}},
+    {"type":"case","knowledge_id":"Edit","title":"怎样保留 Mia 的声音？","text":"Mia 的原话是 Eight minutes was too long to wait. 先报时长，再写清楚是谁这样想。","scene":{"kind":"explore","controls":[{"type":"steps","label":"改稿步骤","values":["写报道","补上感受"]}],"frames":[
+       {"text":"Mia waited eight minutes.","mark":"eight minutes","note":"写出日志能支持的内容。用 waited 表示过去发生的事。"},
+       {"text":"Mia waited eight minutes. In Mia’s opinion, the wait was too long.","mark":"In Mia’s opinion","note":"In Mia’s opinion 表示“在 Mia 看来”。能证实她这样说过，也不能据此断定人人都嫌久。"}
+     ],"caption":"如果写自己的观点，可以用 I think 开头。"}},
+    {"type":"quiz","knowledge_id":"Exit","title":"音乐节快讯能发吗？","text":"节目单列出四支乐队。学生记者 Ben 写道，Four bands are too few for our festival.（自编，too few 表示太少）",
+     "ask":{"prompt":"独立改成两句英文，一句只报节目单内容，一句交代 Ben 的看法。引出原稿中的评价词，说明节目单能证明什么。","hint":"核对你写的是节目单上的安排，还是实际到场的情况。","model":"The program lists four bands. Ben thinks four bands are too few. 节目单能核实 four bands，无法规定多少才够。too few 表示 Ben 的评价。用 In Ben’s opinion 表达也可以。"}}
+  ],
+  "plan":{
+    "minutes":15,"basis":"高一英语短课，自编校园新闻，课堂用时 15 分钟。准备投影和便签，学生可纸笔先答再看反馈。先请学生读 7:40 和 7:48，若不懂 wait，用手势演示等车。课后作业另计约 6 分钟。",
+    "reference":{"id":"original","example":"第 1 页并排显示两个时刻，旁边保留校报英文原稿。","action":"第 2 页切换 A、B、C 稿核实标出的词组，第 3 页按步骤加入说话人。","evidence":"日志能检验 eight minutes 和 five minutes，无法衡量 too long。","limit":"给定材料未提供过长的统一标准，感受只归属于说话人。","transfer":"第 4 页用节目单独立核对乐队数，改写两句并指出评价词。"},
+    "targets":[
+      {"goal":"把可查证的内容和个人评价分开。","teach":[1,2],"assess":[4],"pass":"指出 four bands 由节目单支持，并说明 too few 缺少统一标准。","repair":"让两人读同一份节目单，各自说多少支乐队才够，再看哪一项读数始终相同。"},
+      {"goal":"用英语分别报道记录和转述观点。","teach":[3],"assess":[4],"pass":"英文第一句限定在节目单，第二句明确 Ben 是评价者，原意不变。","repair":"若写成四支乐队已经登台，请学生指出哪份材料记录了演出实况，再换成 lists。"}
+    ],
+    "steps":[
+      {"from":1,"to":1,"minutes":3,"guide":"先读时间，再默读英文。假如你是值班编辑，凭这两条记录，你敢为原句的哪些词负责？给 30 秒圈词，选一次，再看反馈。","watch":"若说有数字就可信，请他把八分钟和太久分别译出来。","respond":"问今天赶考试和周末不赶时间时，等八分钟的感受一样吗？让学生重新选择，并说出改变判断的理由。"},
+      {"from":2,"to":2,"minutes":4,"guide":"保持日志不变。依次切换稿件，每次请学生先说时间能否核查，再说数字对不对。最后读出 fact 和 opinion。","watch":"若学生把 B 稿归为观点，他可能把所有错话都当成观点。","respond":"让他用两个时刻反驳 five minutes，再试着用同样办法反驳 too long。能说出后一项缺判断标准就回到 A 稿。"},
+      {"from":3,"to":3,"minutes":3,"guide":"回到开场的稿件。先读第一句。想让读者知道 Mia 的感受，第二句该加上谁的名字？先口述，再按下一步核对。","watch":"有人写 Everyone thought the wait was too long. 问他日志或原话里哪里出现了其他人的意见。","respond":"将 Everyone 改成 Mia，请学生读出完整两句。用 Mia thought 也可以。"},
+      {"from":4,"to":4,"minutes":5,"guide":"给学生 3 分钟独立写两句英文和一句理由。收起便签再看参考，留 2 分钟对照，要求学生把仍需核查的词划出来。","watch":"只写 four bands 却说四队都上过台，说明把计划当成实况。只标出 too few 而未说理由，也需要补证据。","respond":"问如果一支乐队当天缺席，节目单会自动变吗？再问两位观众能否对四支乐队是否够多持不同意见。最后请学生指出开场的 too long 与这里的 too few 有什么共同点。"}
+    ]
+  },
+  "labs":[
+    {"id":"E1","knowledge_id":"Check","mode":"单项选择","title":"为广播站核稿","goal":"逐句核查播出记录，并识别评价。","minutes":2,
+     "teach":{"question":"能查时长就一定写对了吗？","explain":"先找记录，再核对说法。有些话还要求读者给出自己的判断。","example":"校车日志显示等了八分钟，写成五分钟就与日志矛盾。","check":"Mia waited too long. 日志能证明她等得过久吗？","answer":"时长可核实，但这里没有衡量过久的标准。"},
+     "fields":[
+       {"id":"q1","kind":"single_choice","label":"材料｜Friday’s radio log lists three songs.\n核对稿件 The log lists two songs.","options":["记录支持","与记录矛盾","个人观点"],"expected":"与记录矛盾","max":1},
+       {"id":"q2","kind":"single_choice","label":"材料｜Friday’s radio log lists three songs.\n核对稿件 Three songs are enough for Friday.","options":["记录支持","与记录矛盾","个人观点"],"expected":"个人观点","max":1},
+       {"id":"q3","kind":"single_choice","label":"材料｜Friday’s radio log lists three songs.\n核对稿件 There are three songs on the list.","options":["记录支持","与记录矛盾","个人观点"],"expected":"记录支持","max":1}
+     ],
+     "solution":"依次选与记录矛盾、个人观点、记录支持。第一句的 two 与 three 冲突，第二句的 enough 需要判断标准，第三句只复述清单。订正题中六本与记录矛盾，太多是观点。",
+     "remedy":"把表示数量的词和表示够不够的词分别圈出，用清单逐一验证。","retest":"书单有五本书。The list has six books. 和 Five books are too many. 各属于哪一类？说明理由。"},
+    {"id":"E2","knowledge_id":"Edit","mode":"英文改写","title":"给校刊写两句话","goal":"保留原文的可查信息与作者立场，解释依据。","minutes":4,
+     "teach":{"question":"谁有资格说等得太久？","explain":"把记录放在第一句，第二句用姓名交代观点来源。","example":"Mia waited eight minutes. In Mia’s opinion, the wait was too long.","check":"仅凭 Mia 的话，可以把 Mia 换成 everyone 吗？","answer":"材料只记录了一个人的话，无法确认所有人的感受。"},
+     "fields":[
+       {"id":"q1","kind":"short_answer","label":"材料｜The school map shows two bike racks. Kai writes, “Two bike racks are far too few for our school.”（bike rack 指自行车停放架）\n写两句英文短讯。读者要能分清地图上画了什么、谁怎么评价。保留原句的语气。","reference":"The school map shows two bike racks. Kai thinks two bike racks are far too few for our school."},
+       {"id":"q2","kind":"short_answer","label":"材料｜The school map shows two bike racks. Kai writes, “Two bike racks are far too few for our school.”\n引用 Kai 的评价用语，解释地图为什么无法单独支持这项评价。中英文均可。","reference":"far too few 表示远远不够。地图能显示数量，却没说明需要多少停放架才够用。"}
+     ],
+     "rubric":[{"label":"英文短讯","max":4,"field":"q1","detail":"两句英文中，准确写明数量和对象 1 分，交代记录来源且不越界 1 分，点明观点持有人 1 分，保留评价的方向和强度 1 分。接受意思相同的说法。","grader":{"type":"manual"}},{"label":"证据说明","max":3,"field":"q2","detail":"引用评价词组 1 分，说明材料能核实的内容 1 分，指出作出该评价还缺少的标准或信息 1 分。","grader":{"type":"manual"}}],
+     "solution":"The school map shows two bike racks. In Kai’s opinion, two bike racks are far too few for our school. 地图只显示两个停车架。far too few 表达明显不足，需知道停车需求及容量才能进一步判断。接受同义改写，分别核对两栏后录入整题分。订正题可写 The schedule lists a 20-minute break. Jo thinks the break is too short. 时间表没有给出合适的休息时长。",
+     "remedy":"先写地图上能直接读到的信息。再给评价加上发言者，检查原来的语气强弱有没有变。","retest":"The schedule lists a 20-minute break. Jo says, “Twenty minutes is too short.” 写一句英文报道和一句英文转述，并指出哪处评价无法只凭时间表证实。"}
+  ]
+}
